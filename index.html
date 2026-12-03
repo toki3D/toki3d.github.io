@@ -212,6 +212,21 @@
   .tile { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; background: var(--card); border: 1px solid var(--line); cursor: zoom-in; transition: transform .3s, box-shadow .3s; }
   .tile:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -16px var(--glow); }
   .tile[hidden] { display: none; }
+  .card-foot .price { font-weight: 700; color: var(--accent-text); }
+  .prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px 28px; padding: 26px; border-radius: var(--radius); border: 1px solid var(--line); background: rgba(var(--ink),.02); margin-bottom: 40px; }
+  .price-cat { margin: 14px 0 6px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
+  .price-col > .price-cat:first-child { margin-top: 0; }
+  .prices ul { list-style: none; margin: 0; padding: 0; }
+  .prices li { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 11px 0; border-bottom: 1px dashed var(--line); }
+  .prices li h4 { margin: 0; font-size: 16px; }
+  .prices li p { margin: 2px 0 0; font-size: 13px; opacity: .7; }
+  .prices li b { white-space: nowrap; font-size: 15px; }
+  .price-note { grid-column: 1 / -1; margin: 0; font-size: 13px; opacity: .75; }
+  .anim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+  .design-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; scroll-margin-top: 90px; }
+  .tile.dz { aspect-ratio: 1; background: #12151c; }
+  .tile.dz img, .tile.dz video { width: 100%; height: 100%; object-fit: contain; padding: 14px; image-rendering: pixelated; }
+  #design-grid.pop .tile { animation: tile-pop .5s ease both; }
   .tile img, .tile video { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
   .tile:hover img { transform: scale(1.04); }
   .tile-label { position: absolute; inset: auto 0 0; padding: 44px 16px 14px; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
@@ -432,8 +447,10 @@
       <li><a href="#top" class="active">Home</a></li>
       <li><a href="#posters">Posters</a></li>
       <li><a href="#edits">Edits</a></li>
+      <li><a href="#blender">Blender</a></li>
       <li><a href="#tokyocore">Tokyo Core</a></li>
       <li><a href="#plugins">Plugins</a></li>
+      <li><a href="#designs">Designs</a></li>
       <li><a href="#commissions">Commissions</a></li>
       <li><a href="#about">About</a></li>
       <li><button type="button" class="theme-btn" id="theme-btn" aria-label="Switch light or dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button></li>
@@ -592,13 +609,6 @@
         <article class="tile reveal" data-video="videos/edit-s1-teaser.mp4"><video src="videos/edit-s1-teaser.mp4" poster="videos/edit-s1-teaser.jpg" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="tile-label"><h4>Season 1 Teaser</h4></div></article>
         <article class="tile reveal" data-video="videos/edit-teaser-3.mp4"><video src="videos/edit-teaser-3.mp4" poster="videos/edit-teaser-3.jpg" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="tile-label"><h4>Teaser 3</h4></div></article>
       </div>
-      <div class="cat-head reveal"><h3>Animations</h3><p>Animated in Blender: ranks, releases, teasers and special moments.</p></div>
-      <div class="rail">
-        <article class="tile reveal" data-video="videos/edit-teaser-2.mp4"><video src="videos/edit-teaser-2.mp4" poster="videos/edit-teaser-2.jpg" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="tile-label"><h4>Teaser 2</h4></div></article>
-        <article class="tile tall reveal" data-video="videos/edit-nether-teaser.mp4"><video src="videos/edit-nether-teaser.mp4" poster="videos/edit-nether-teaser.jpg" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="tile-label"><h4>Nether Release</h4></div></article>
-        <article class="tile reveal" data-video="videos/edit-rank-showcase.mp4"><video src="videos/edit-rank-showcase.mp4" poster="videos/edit-rank-showcase.jpg" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="tile-label"><h4>Rank Animation Showcase</h4></div></article>
-        <article class="tile tall reveal" data-video="videos/edit-birthday.mp4"><video src="videos/edit-birthday.mp4" poster="videos/edit-birthday.jpg" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="tile-label"><h4>Birthday Animation</h4></div></article>
-      </div>
       <div class="cat-head reveal"><h3>Contents</h3><p>Short-form clips from life on the server.</p></div>
       <div class="rail">
         <article class="tile tall reveal" data-video="videos/edit-day1.mp4"><video src="videos/edit-day1.mp4" poster="videos/edit-day1.jpg" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="tile-label"><h4>Day 1 on TSMP</h4></div></article>
@@ -607,6 +617,26 @@
         <article class="tile tall reveal" data-video="videos/edit-got-jailed.mp4"><video src="videos/edit-got-jailed.mp4" poster="videos/edit-got-jailed.jpg" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="tile-label"><h4>Got Jailed</h4></div></article>
         <article class="tile tall reveal" data-video="videos/edit-oni-rank.mp4"><video src="videos/edit-oni-rank.mp4" poster="videos/edit-oni-rank.jpg" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="tile-label"><h4>Oni Rank Unlock</h4></div></article>
         <article class="tile tall reveal" data-video="videos/edit-black-hole.mp4"><video src="videos/edit-black-hole.mp4" poster="videos/edit-black-hole.jpg" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="tile-label"><h4>Black Hole</h4></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BLENDER ================= -->
+  <section id="blender">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <p class="eyebrow">Made in Blender</p>
+          <h2 class="display">Blender Animations</h2>
+          <p class="sub">3D animations I model, light and render myself: boss reveals, events, teasers and special moments. Click to watch with sound.</p>
+        </div>
+      </div>
+      <div class="rail">
+        <article class="tile reveal" data-video="videos/blender-boss.mp4"><video src="videos/blender-boss.mp4" poster="videos/blender-boss.jpg" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="tile-label"><span>Boss reveal · with sound</span><h4>New Boss: Kragan</h4></div></article>
+        <article class="tile reveal" data-video="videos/blender-koth.mp4"><video src="videos/blender-koth.mp4" poster="videos/blender-koth.jpg" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="tile-label"><span>Event animation</span><h4>King of the Hill</h4></div></article>
+        <article class="tile reveal" data-video="videos/edit-teaser-2.mp4"><video src="videos/edit-teaser-2.mp4" poster="videos/edit-teaser-2.jpg" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="tile-label"><h4>Teaser 2</h4></div></article>
+        <article class="tile tall reveal" data-video="videos/edit-nether-teaser.mp4"><video src="videos/edit-nether-teaser.mp4" poster="videos/edit-nether-teaser.jpg" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="tile-label"><h4>Nether Release</h4></div></article>
+        <article class="tile tall reveal" data-video="videos/edit-birthday.mp4"><video src="videos/edit-birthday.mp4" poster="videos/edit-birthday.jpg" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="tile-label"><h4>Birthday Animation</h4></div></article>
       </div>
     </div>
   </section>
@@ -653,7 +683,7 @@
           <figure class="sq reveal"><img src="images/gui-daily-rewards.gif" alt="Animated daily rewards menu" loading="lazy"><figcaption>Daily Rewards</figcaption></figure>
           <figure class="sq reveal"><img src="images/gui-warps.gif" alt="Animated warp menu" loading="lazy"><figcaption>Warp Menu</figcaption></figure>
           <figure class="sq reveal"><img src="images/gui-jobs.gif" alt="Jobs recruiter card" loading="lazy" style="object-position:top"><figcaption>Jobs Recruiter</figcaption></figure>
-          <figure class="sq reveal"><img src="images/tsmp-japanese-ui.jpg" alt="Advance Enchantment Japanese UI pack" loading="lazy"><figcaption>Japanese UI Pack</figcaption></figure>
+          <figure class="sq reveal"><img src="images/gui-hyakki.png" alt="Hyakki Dungeon card-pick menu with three glowing spirit cards" loading="lazy" style="image-rendering:pixelated"><figcaption>Hyakki Dungeon Cards</figcaption></figure>
         </div>
         <div class="tooltips reveal">
           <img src="images/gui-tooltips.gif" alt="Three animated tooltip styles: Indigo Wave, Shrine Lacquer and Jade Bamboo" loading="lazy">
@@ -734,6 +764,51 @@
           <ul class="plugin-feats"><li>Anti-AFK</li><li>Anti-exploit</li><li>Season bonus</li><li>XP pop-up</li><li>Placeholders</li></ul>
         </div>
       </article>
+
+      <article class="plugin reveal">
+        <figure class="plugin-art contain" data-full="images/plugin-friends.png" data-title="TokioFriends menu"><img src="images/plugin-friends.png" alt="Bamboo Garden style friends menu with player heads, a moon gate and buttons for add, requests, mail, chat and settings" loading="lazy" style="image-rendering:pixelated"></figure>
+        <div class="plugin-body">
+          <p class="plugin-tag">Social · v1.0.2 · <code>/friends</code></p>
+          <h3>TokioFriends</h3>
+          <p>A friend system with its own Bamboo Garden menu. See where your friends are and when they were last online, teleport to them without a /tpa request, chat privately, and send letters or item gifts that wait in their mailbox even when they're offline.</p>
+          <div class="plugin-stats">
+            <div><b>50</b><span>friends max</span></div>
+            <div><b>5</b><span>menu screens</span></div>
+            <div><b>25</b><span>custom icons</span></div>
+            <div><b>30 days</b><span>gift mailbox</span></div>
+          </div>
+          <ul class="plugin-feats"><li>Friend teleport</li><li>Friend chat</li><li>Letters &amp; gifts</li><li>Join pop-ups</li><li>Folia ready</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= DESIGNS ================= -->
+  <section id="designs">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <p class="eyebrow">Pixel art for Tokyo Core</p>
+          <h2 class="display">Server Designs</h2>
+          <p class="sub">Custom menus and item icons I draw pixel by pixel for the server.</p>
+        </div>
+        <div class="chips" id="design-chips" role="group" aria-label="Filter designs"><span class="chip-ind" aria-hidden="true"></span>
+          <button aria-pressed="true" data-f="all">All</button>
+          <button aria-pressed="false" data-f="gui">Custom GUIs</button>
+          <button aria-pressed="false" data-f="icon">Item icons</button>
+        </div>
+      </div>
+      <div class="design-grid" id="design-grid">
+        <article class="tile dz reveal" data-cat="gui" data-video="videos/gui-bloodrose.mp4"><video src="videos/gui-bloodrose.mp4" poster="videos/gui-bloodrose.jpg" muted loop playsinline preload="none"></video><div class="tile-label"><span>Animated crate GUI</span><h4>Bloodrose Vampire</h4></div></article>
+        <article class="tile dz reveal" data-cat="gui" data-video="videos/gui-frostbite.mp4"><video src="videos/gui-frostbite.mp4" poster="videos/gui-frostbite.jpg" muted loop playsinline preload="none"></video><div class="tile-label"><span>Animated crate GUI</span><h4>Frostbite</h4></div></article>
+        <article class="tile dz reveal" data-cat="gui" data-video="videos/gui-moonveil.mp4"><video src="videos/gui-moonveil.mp4" poster="videos/gui-moonveil.jpg" muted loop playsinline preload="none"></video><div class="tile-label"><span>Animated crate GUI</span><h4>Moonveil Fairy</h4></div></article>
+        <article class="tile dz reveal" data-cat="gui" data-video="videos/gui-cupcake.mp4"><video src="videos/gui-cupcake.mp4" poster="videos/gui-cupcake.jpg" muted loop playsinline preload="none"></video><div class="tile-label"><span>Animated crate GUI</span><h4>Fantasy Cupcake</h4></div></article>
+        <article class="tile dz reveal" data-cat="gui" data-full="images/designs/gui-friends.png"><img src="images/designs/gui-friends.png" alt="Friends Menu" loading="lazy"><div class="tile-label"><span>Menu GUI</span><h4>Friends Menu</h4></div></article>
+        <article class="tile dz reveal" data-cat="icon" data-full="images/designs/icons-tokiobrew.png"><img src="images/designs/icons-tokiobrew.png" alt="TokioBrew Drinks" loading="lazy"><div class="tile-label"><span>Item icons</span><h4>TokioBrew Drinks</h4></div></article>
+        <article class="tile dz reveal" data-cat="icon" data-full="images/designs/icons-cinema.png"><img src="images/designs/icons-cinema.png" alt="Cinema Food" loading="lazy"><div class="tile-label"><span>Item icons</span><h4>Cinema Food</h4></div></article>
+        <article class="tile dz reveal" data-cat="icon" data-full="images/designs/icons-pouches.png"><img src="images/designs/icons-pouches.png" alt="Reward Pouches" loading="lazy"><div class="tile-label"><span>Item icons</span><h4>Reward Pouches</h4></div></article>
+        <article class="tile dz reveal" data-cat="icon" data-full="images/designs/icons-sellwands.png"><img src="images/designs/icons-sellwands.png" alt="Sell Wands" loading="lazy"><div class="tile-label"><span>Item icons</span><h4>Sell Wands</h4></div></article>
+      </div>
     </div>
   </section>
 
@@ -754,7 +829,7 @@
             <h3>3D-rendered posters</h3>
             <p>Custom Minecraft scenes built and rendered in Blender, with your players, skins and branding.</p>
             <ul><li>Announcements</li><li>Event winners</li><li>Leaderboards</li><li>Thumbnails</li></ul>
-            <div class="card-foot"><span>Quote on request</span><a href="#contact" class="link-arrow">Order →</a></div>
+            <div class="card-foot"><span class="price">From ₱500</span><a href="#contact" class="link-arrow">Order →</a></div>
           </div>
         </article>
         <article class="card reveal">
@@ -764,7 +839,7 @@
             <h3>Teasers &amp; edits</h3>
             <p>Cinematic teasers, trailers and showcases, plus punchy short-form clips for TikTok and Shorts.</p>
             <ul><li>Teasers</li><li>Trailers</li><li>Rank showcases</li><li>TikTok / Shorts</li></ul>
-            <div class="card-foot"><span>Quote on request</span><a href="#contact" class="link-arrow">Order →</a></div>
+            <div class="card-foot"><span class="price">From ₱800</span><a href="#contact" class="link-arrow">Order →</a></div>
           </div>
         </article>
         <article class="card reveal">
@@ -774,9 +849,39 @@
             <h3>Launch package</h3>
             <p>Launching a season, update or event? Get a matching poster set and teaser edit with one look.</p>
             <ul><li>Poster set</li><li>Teaser video</li><li>Matching style</li></ul>
-            <div class="card-foot"><span>Quote on request</span><a href="#contact" class="link-arrow">Order →</a></div>
+            <div class="card-foot"><span class="price">From ₱3,000</span><a href="#contact" class="link-arrow">Order →</a></div>
           </div>
         </article>
+      </div>
+      <h3 class="steps-title reveal">Prices</h3>
+      <div class="prices reveal">
+        <div class="price-col">
+          <h4 class="price-cat">Posters</h4>
+          <ul>
+            <li><div><h4>Simple</h4><p>1 player, simple background, text</p></div><b>₱500 – 800</b></li>
+            <li><div><h4>Standard</h4><p>1–2 players, custom scene, lighting, glowing text</p></div><b>₱1,000 – 1,800</b></li>
+            <li><div><h4>Premium</h4><p>Many players, big scene, custom weapons or effects</p></div><b>₱2,000 – 3,500</b></li>
+          </ul>
+          <h4 class="price-cat">Video edits</h4>
+          <ul>
+            <li><div><h4>Short clip</h4><p>TikTok / Shorts edit, up to 60 seconds</p></div><b>₱800 – 1,500</b></li>
+            <li><div><h4>Teaser or trailer</h4><p>Cinematic edit with effects and sound design</p></div><b>₱1,500 – 3,000</b></li>
+          </ul>
+        </div>
+        <div class="price-col">
+          <h4 class="price-cat">Blender animations</h4>
+          <ul>
+            <li><div><h4>Short animation</h4><p>5–10 seconds, like an idle or event loop</p></div><b>₱2,500 – 4,000</b></li>
+            <li><div><h4>Full reveal</h4><p>10–20 seconds with sound, like a boss reveal</p></div><b>₱4,000 – 7,000</b></li>
+          </ul>
+          <h4 class="price-cat">Server designs</h4>
+          <ul>
+            <li><div><h4>Custom GUI / menu</h4><p>Pixel-art menu ready for your server</p></div><b>₱1,000 – 2,500</b></li>
+            <li><div><h4>Animated GUI</h4><p>Menu with a looping animation</p></div><b>+ ₱800</b></li>
+            <li><div><h4>Item icons</h4><p>Pixel-art icons, price per icon</p></div><b>₱100 – 200</b></li>
+          </ul>
+        </div>
+        <p class="price-note">Extras: rush delivery (24–48 h) +30–50% · extra revisions after 2 free ones ₱150–300 · extra sizes ₱200–400. Final price depends on the details, so message me for an exact quote.</p>
       </div>
       <h3 class="steps-title reveal">How it works</h3>
       <ol class="steps reveal">
@@ -992,10 +1097,10 @@
   show(0); restart();
 
   // Poster filters
-  const chips = document.querySelectorAll('.chips button'), posterTiles = document.querySelectorAll('#poster-grid .tile');
-  const chipInd = document.querySelector('.chip-ind');
+  const chips = document.querySelectorAll('#posters .chips button'), posterTiles = document.querySelectorAll('#poster-grid .tile');
+  const chipInd = document.querySelector('#posters .chip-ind');
   function moveInd() {
-    const on = document.querySelector('.chips button[aria-pressed="true"]');
+    const on = document.querySelector('#posters .chips button[aria-pressed="true"]');
     if (!on || !chipInd) return;
     chipInd.style.width = on.offsetWidth + 'px'; chipInd.style.height = on.offsetHeight + 'px';
     chipInd.style.transform = 'translate(' + on.offsetLeft + 'px,' + on.offsetTop + 'px)';
@@ -1011,6 +1116,20 @@
     grid.classList.remove("pop"); void grid.offsetWidth; grid.classList.add("pop");
     setTimeout(() => window.scrollTo({ top: grid.getBoundingClientRect().top + scrollY - 90, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }), 60);
   }));
+
+  // Design filters
+  (() => {
+    const box = document.getElementById('design-chips'); if (!box) return;
+    const btns = box.querySelectorAll('button'), ind = box.querySelector('.chip-ind'), grid = document.getElementById('design-grid'), tiles = grid.querySelectorAll('.tile');
+    const move = () => { const on = box.querySelector('[aria-pressed="true"]'); ind.style.width = on.offsetWidth + 'px'; ind.style.height = on.offsetHeight + 'px'; ind.style.transform = 'translate(' + on.offsetLeft + 'px,' + on.offsetTop + 'px)'; box.classList.add('ready'); };
+    move(); addEventListener('resize', move); document.fonts && document.fonts.ready.then(move);
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.setAttribute('aria-pressed', x === b)); move();
+      tiles.forEach(t => t.hidden = b.dataset.f !== 'all' && t.dataset.cat !== b.dataset.f);
+      grid.classList.remove('pop'); void grid.offsetWidth; grid.classList.add('pop');
+      setTimeout(() => scrollTo({ top: grid.getBoundingClientRect().top + scrollY - 90, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 60);
+    }));
+  })();
 
   // No blank space: repeat tiles to finish the last grid row and to fill short video rows
   function cloneTile(t) {
@@ -1063,7 +1182,7 @@
     const v = e.target;
     if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
   }), { threshold: 0.5 });
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('#edits video, #reel video').forEach(v => vio.observe(v));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('#edits video, #reel video, #blender video, #designs video').forEach(v => vio.observe(v));
 
   // Copy server IP
   document.getElementById('copy-ip').addEventListener('click', () => {

@@ -212,6 +212,14 @@
   .tile { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; background: var(--card); border: 1px solid var(--line); cursor: zoom-in; transition: transform .3s, box-shadow .3s; }
   .tile:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -16px var(--glow); }
   .tile[hidden] { display: none; }
+  .rail .tile.art { aspect-ratio: 794 / 1123; height: 380px; width: auto; }
+  @media (max-width: 700px) { .rail .tile.art { height: 320px; width: auto; } }
+  .cmd-art { display: grid; place-content: center; justify-items: center; gap: 10px; min-height: 280px; color: var(--accent-text); background: radial-gradient(circle at 50% 40%, rgba(126,236,196,.18), transparent 60%), #12151c; cursor: default; }
+  .cmd-art svg { width: 84px; height: 84px; filter: drop-shadow(0 0 18px rgba(126,236,196,.55)); animation: float 3.6s ease-in-out infinite; }
+  .cmd-art code { font: 700 26px/1 ui-monospace, monospace; color: #fff; padding: 6px 14px; border-radius: 10px; background: rgba(126,236,196,.12); border: 1px solid rgba(126,236,196,.35); }
+  .cmd-art span { font-size: 14px; color: #b5b5b5; }
+  @keyframes float { 0%,100% { transform: translateY(2px) rotate(-3deg); } 50% { transform: translateY(-4px) rotate(3deg); } }
+  @media (prefers-reduced-motion: reduce) { .cmd-art svg { animation: none; } }
   .card-foot .price { font-weight: 700; color: var(--accent-text); }
   .prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px 28px; padding: 26px; border-radius: var(--radius); border: 1px solid var(--line); background: rgba(var(--ink),.02); margin-bottom: 40px; }
   .price-cat { margin: 14px 0 6px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
@@ -546,6 +554,9 @@
       </div>
 
       <div class="grid" id="poster-grid">
+        <article class="tile reveal" data-cat="announce"><img src="images/poster-xmas-sale.jpg" alt="Christmas Sale poster, up to 25% off" loading="lazy"><div class="tile-label"><span>Announcement</span><h4>Christmas Sale</h4></div></article>
+        <article class="tile reveal" data-cat="spotlight"><img src="images/poster-photobooth-1.jpg" alt="Christmas photobooth render of two players" loading="lazy"><div class="tile-label"><span>Spotlight</span><h4>Christmas Photobooth</h4></div></article>
+        <article class="tile reveal" data-cat="spotlight"><img src="images/poster-photobooth-3.jpg" alt="Two players hugging in Christmas outfits" loading="lazy"><div class="tile-label"><span>Spotlight</span><h4>Photobooth: Best Friends</h4></div></article>
         <article class="tile reveal" data-cat="spotlight"><img src="images/poster-tokio-owner.jpg" alt="Tokio owner poster" loading="lazy"><div class="tile-label"><span>Spotlight</span><h4>Owner: Tokio</h4></div></article>
         <article class="tile reveal" data-cat="spotlight"><img src="images/poster-owner-main.jpg" alt="Owner Tokio main poster" loading="lazy"><div class="tile-label"><span>Spotlight</span><h4>Owner Main</h4></div></article>
         <article class="tile reveal" data-cat="spotlight"><img src="images/poster-moderators.jpg" alt="Tokyo Core staff team poster" loading="lazy"><div class="tile-label"><span>Spotlight</span><h4>The Tokyo Core Team</h4></div></article>
@@ -567,6 +578,15 @@
         <article class="tile reveal" data-cat="announce"><img src="images/poster-welcome.jpg" alt="Server is up, welcome poster" loading="lazy"><div class="tile-label"><span>Announcement</span><h4>Server Is Up</h4></div></article>
         <article class="tile reveal" data-cat="announce"><img src="images/poster-rtp.jpg" alt="Random teleport portal poster" loading="lazy"><div class="tile-label"><span>Announcement</span><h4>RTP Portal</h4></div></article>
         <article class="tile reveal" data-cat="announce"><img src="images/poster-announcement.jpg" alt="KOTH, boss, end and nether closed announcement" loading="lazy"><div class="tile-label"><span>Announcement</span><h4>Maintenance Notice</h4></div></article>
+      </div>
+      <div class="cat-head reveal"><h3>Community Artist Series</h3><p>Poster frames and layout by me, with art by talented artists from the Tokyo Core community.</p></div>
+      <div class="rail">
+        <article class="tile art reveal" data-full="images/artist-owner.jpg" data-title="Server Owner"><img src="images/artist-owner.jpg" alt="Server Owner poster, illustrated by @chiii_chai" loading="lazy"><div class="tile-label"><span>Art by @chiii_chai</span><h4>Server Owner</h4></div></article>
+        <article class="tile art reveal" data-full="images/artist-emerald.jpg" data-title="The Curse of Emerald Head"><img src="images/artist-emerald.jpg" alt="The Curse of Emerald Head poster, illustrated by @a_bbles" loading="lazy"><div class="tile-label"><span>Art by @a_bbles</span><h4>The Curse of Emerald Head</h4></div></article>
+        <article class="tile art reveal" data-full="images/artist-s0gng.jpg" data-title="The S0 Gng"><img src="images/artist-s0gng.jpg" alt="The S0 Gng poster, illustrated by @a_bbles" loading="lazy"><div class="tile-label"><span>Art by @a_bbles</span><h4>The S0 Gng</h4></div></article>
+        <article class="tile art reveal" data-full="images/artist-nightout.jpg" data-title="First Night Out"><img src="images/artist-nightout.jpg" alt="First Night Out poster, illustrated by @a_bbles" loading="lazy"><div class="tile-label"><span>Art by @a_bbles</span><h4>First Night Out</h4></div></article>
+        <article class="tile art reveal" data-full="images/artist-mcexoflu.jpg" data-title="McExoflu"><img src="images/artist-mcexoflu.jpg" alt="McExoflu poster, illustrated by @a_bbles" loading="lazy"><div class="tile-label"><span>Art by @a_bbles</span><h4>McExoflu</h4></div></article>
+        <article class="tile art reveal" data-full="images/artist-gazebo.jpg" data-title="The Gazebo"><img src="images/artist-gazebo.jpg" alt="The Gazebo poster, illustrated by @a_bbles" loading="lazy"><div class="tile-label"><span>Art by @a_bbles</span><h4>The Gazebo</h4></div></article>
       </div>
     </div>
   </section>
@@ -778,6 +798,36 @@
             <div><b>30 days</b><span>gift mailbox</span></div>
           </div>
           <ul class="plugin-feats"><li>Friend teleport</li><li>Friend chat</li><li>Letters &amp; gifts</li><li>Join pop-ups</li><li>Folia ready</li></ul>
+        </div>
+      </article>
+      <article class="plugin flip reveal">
+        <figure class="plugin-art cmd-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="m5 14 4 4"/><path d="m7 17-3 3"/><path d="m3 19 2 2"/></svg><code>/hg</code><span>Hunger Games</span></figure>
+        <div class="plugin-body">
+          <p class="plugin-tag">Minigame · v1.2.0 · <code>/hg</code></p>
+          <h3>TokioHungerGames</h3>
+          <p>Staff-run Hunger Games right on the SMP. Players join from a clickable message, their items are saved and given back after, and every match brings supply drops, a feast, a shrinking border and a final deathmatch.</p>
+          <div class="plugin-stats"><div><b>3</b><span>modes</span></div><div><b>7</b><span>match events</span></div><div><b>0</b><span>items lost</span></div><div><b>30s</b><span>grace period</span></div></div>
+          <ul class="plugin-feats"><li>Solo, duos, trios</li><li>Supply drops</li><li>Shrinking border</li><li>Spectate &amp; bets</li><li>Folia ready</li></ul>
+        </div>
+      </article>
+      <article class="plugin reveal">
+        <figure class="plugin-art cmd-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><code>/thank</code><span>Kindness Points</span></figure>
+        <div class="plugin-body">
+          <p class="plugin-tag">Community · v1.0.4 · <code>/thank</code></p>
+          <h3>TokioKindness</h3>
+          <p>Players thank whoever helped them, picking how they helped from a menu, and that player earns a Kindness Point. A top 10 list and milestones reward the kindest players on the server.</p>
+          <div class="plugin-stats"><div><b>6</b><span>ways to thank</span></div><div><b>3</b><span>thanks / day</span></div><div><b>4</b><span>milestones</span></div><div><b>Top 10</b><span>leaderboard</span></div></div>
+          <ul class="plugin-feats"><li>Thank menu</li><li>Leaderboard</li><li>Milestone rewards</li><li>Anti-abuse log</li><li>Placeholders</li></ul>
+        </div>
+      </article>
+      <article class="plugin flip reveal">
+        <figure class="plugin-art cmd-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg><code>/claimfly</code><span>Claim Fly Pouch</span></figure>
+        <div class="plugin-body">
+          <p class="plugin-tag">Perk · v1.0.3 · <code>/claimpouch</code></p>
+          <h3>TokioClaimPouch</h3>
+          <p>A pouch item that adds flight time inside your own claim. Right-click to add time, fly around your base with a live countdown, and land safely with no fall damage when you leave the claim.</p>
+          <div class="plugin-stats"><div><b>1</b><span>right-click to use</span></div><div><b>0</b><span>fall damage</span></div><div><b>Live</b><span>countdown</span></div><div><b>Saved</b><span>on log out</span></div></div>
+          <ul class="plugin-feats"><li>Claim-only flight</li><li>Action bar timer</li><li>Safe landing</li><li>Crate reward</li><li>Folia ready</li></ul>
         </div>
       </article>
     </div>

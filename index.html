@@ -212,8 +212,10 @@
   .tile { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; background: var(--card); border: 1px solid var(--line); cursor: zoom-in; transition: transform .3s, box-shadow .3s; }
   .tile:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -16px var(--glow); }
   .tile[hidden] { display: none; }
-  .rail .tile.art { aspect-ratio: 794 / 1123; height: 380px; width: auto; }
-  @media (max-width: 700px) { .rail .tile.art { height: 320px; width: auto; } }
+  .rail .tile.art { aspect-ratio: auto; height: auto; width: 269px; display: flex; flex-direction: column; }
+  .rail .tile.art img { height: auto; aspect-ratio: 794 / 1123; flex: none; }
+  .tile.art .tile-label { position: static; padding: 12px 16px 14px; background: var(--card); }
+  @media (max-width: 700px) { .rail .tile.art { height: auto; width: 226px; } }
   .cmd-art { display: grid; place-content: center; justify-items: center; gap: 10px; min-height: 280px; color: var(--accent-text); background: radial-gradient(circle at 50% 40%, rgba(126,236,196,.18), transparent 60%), #12151c; cursor: default; }
   .cmd-art svg { width: 84px; height: 84px; filter: drop-shadow(0 0 18px rgba(126,236,196,.55)); animation: float 3.6s ease-in-out infinite; }
   .cmd-art code { font: 700 26px/1 ui-monospace, monospace; color: #fff; padding: 6px 14px; border-radius: 10px; background: rgba(126,236,196,.12); border: 1px solid rgba(126,236,196,.35); }
@@ -316,6 +318,25 @@
   @media (max-width: 800px) { .about { grid-template-columns: 1fr; } }
   .avatar { aspect-ratio: 1; border-radius: 28px; overflow: hidden; border: 2px solid var(--accent); box-shadow: 0 0 60px -10px var(--glow); max-width: 320px; }
   .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  /* MCPVP-style owner card (pose swap) */
+  .own { position: relative; display: flex; align-items: center; gap: 22px; max-width: 460px; height: 92px; margin: 14px 0 18px; padding-right: 22px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); text-decoration: none; color: inherit; overflow: hidden; transition: transform .45s cubic-bezier(.3,1.4,.5,1), border-color .3s, box-shadow .3s; }
+  .own:hover { transform: translateX(6px); border-color: var(--accent-text); box-shadow: 0 14px 34px -14px var(--glow); }
+  .own-rank { width: 88px; height: 100%; flex: none; display: grid; place-items: center; font: 700 26px Fredoka; color: #0b2a1f; background: linear-gradient(135deg, #b7ffe4, #7eecc4 55%, #3fbf95); clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%); transition: width .45s cubic-bezier(.3,1.4,.5,1); }
+  .own:hover .own-rank { width: 100px; }
+  .own-av { position: absolute; left: 58px; width: 70px; height: 70px; border-radius: 50%; overflow: hidden; border: 3px solid #7eecc4; background: radial-gradient(circle at 50% 35%, #2b4a3e, #12151c); box-shadow: 0 0 0 4px var(--card); transition: left .45s cubic-bezier(.3,1.4,.5,1), transform .45s cubic-bezier(.3,1.4,.5,1); }
+  .own:hover .own-av { left: 68px; transform: scale(1.08) rotate(-4deg); }
+  .own-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .35s ease, transform .55s cubic-bezier(.3,1.4,.5,1); }
+  .own-av .p1 { transform: scale(1.15) translateY(4px); }
+  .own-av .p2 { opacity: 0; transform: scale(1.8) translate(6%, 8%) rotate(6deg); object-position: 30% 40%; }
+  .own:hover .p1 { opacity: 0; transform: scale(.8) rotate(-14deg) translateY(10px); }
+  .own:hover .p2 { opacity: 1; transform: scale(1.6) translate(4%, 6%); }
+  .own-who { margin-left: 62px; min-width: 0; }
+  .own-who b { display: flex; align-items: center; gap: 10px; font: 700 20px Fredoka; }
+  .own-who b i { font-style: normal; color: var(--accent-text); transition: transform .35s cubic-bezier(.3,1.4,.5,1); }
+  .own:hover .own-who b i { transform: translateX(6px); }
+  .own-who span { font-size: 14px; color: #e0b341; font-weight: 600; }
+  .own-who span em { font-style: normal; opacity: .65; font-weight: 400; color: var(--text); }
+  @media (prefers-reduced-motion: reduce) { .own, .own *, .own-av img { transition: none !important; } }
   .about p { color: var(--text-2); font-size: 17px; margin-top: 16px; }
 
   /* FAQ */
@@ -440,6 +461,20 @@
   @media (max-width: 460px) { .plugin-stats { grid-template-columns: repeat(2, 1fr); } .plugin-body { padding: 22px; } }
   .plugin-feats { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; }
   .plugin-feats li { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(var(--ink),.04); }
+  /* ===== Motion polish (tips from the "20 ways" reel). Remove html.polish to turn off ===== */
+  html.polish .reveal.reveal { transition: opacity .5s cubic-bezier(.2,.8,.2,1), transform .5s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0ms); }
+  html.polish .btn, html.polish .chips button, html.polish .theme-btn, html.polish .mail-pop a, html.polish .mail-pop button { transition: transform .15s cubic-bezier(.2,.8,.2,1), box-shadow .15s, border-color .15s, background-color .15s, color .15s; }
+  html.polish .btn:active, html.polish .chips button:active, html.polish .theme-btn:active, html.polish .mail-pop a:active, html.polish .mail-pop button:active { transform: scale(.97); }
+  html.polish .tile:active, html.polish .sq:active, html.polish .card:active, html.polish .plugin:active { transform: scale(.985); transition-duration: .12s; }
+  html.polish .tile, html.polish .sq, html.polish .card { transition: transform .24s cubic-bezier(.2,.8,.2,1), box-shadow .24s, border-color .24s; }
+  html.polish .tile img, html.polish .tile video, html.polish .plugin-art img { transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  html.polish .chip-ind { transition: transform .32s cubic-bezier(.2,.8,.2,1), width .32s cubic-bezier(.2,.8,.2,1), height .24s; }
+  html.polish .mail-pop { transform-origin: 50% 100%; animation: polishPop .18s cubic-bezier(.2,.8,.2,1); }
+  @keyframes polishPop { from { opacity: 0; transform: translateX(-50%) scale(.95); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
+  html.polish .faq summary::after { transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+  @media (prefers-reduced-motion: reduce) { html.polish *, html.polish *::before, html.polish *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; transition-delay: 0ms !important; } }
+  .motion-toggle { position: fixed; left: 16px; bottom: 16px; z-index: 200; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: 600 14px Outfit, system-ui; cursor: pointer; box-shadow: 0 10px 30px -10px rgba(0,0,0,.6); }
+  .motion-toggle b { color: var(--accent-text); }
 </style>
 </head>
 <body>
@@ -555,8 +590,7 @@
 
       <div class="grid" id="poster-grid">
         <article class="tile reveal" data-cat="announce"><img src="images/poster-xmas-sale.jpg" alt="Christmas Sale poster, up to 25% off" loading="lazy"><div class="tile-label"><span>Announcement</span><h4>Christmas Sale</h4></div></article>
-        <article class="tile reveal" data-cat="spotlight"><img src="images/poster-photobooth-1.jpg" alt="Christmas photobooth render of two players" loading="lazy"><div class="tile-label"><span>Spotlight</span><h4>Christmas Photobooth</h4></div></article>
-        <article class="tile reveal" data-cat="spotlight"><img src="images/poster-photobooth-3.jpg" alt="Two players hugging in Christmas outfits" loading="lazy"><div class="tile-label"><span>Spotlight</span><h4>Photobooth: Best Friends</h4></div></article>
+        <article class="tile reveal" data-cat="spotlight" data-full="images/photobooth-strip.png" data-title="Christmas Photobooth Strip"><img src="images/poster-photobooth-strip.jpg" alt="Christmas photobooth strip with four poses of two players in Christmas outfits" loading="lazy"><div class="tile-label"><span>Spotlight</span><h4>Christmas Photobooth Strip</h4></div></article>
         <article class="tile reveal" data-cat="spotlight"><img src="images/poster-tokio-owner.jpg" alt="Tokio owner poster" loading="lazy"><div class="tile-label"><span>Spotlight</span><h4>Owner: Tokio</h4></div></article>
         <article class="tile reveal" data-cat="spotlight"><img src="images/poster-owner-main.jpg" alt="Owner Tokio main poster" loading="lazy"><div class="tile-label"><span>Spotlight</span><h4>Owner Main</h4></div></article>
         <article class="tile reveal" data-cat="spotlight"><img src="images/poster-moderators.jpg" alt="Tokyo Core staff team poster" loading="lazy"><div class="tile-label"><span>Spotlight</span><h4>The Tokyo Core Team</h4></div></article>
@@ -801,7 +835,7 @@
         </div>
       </article>
       <article class="plugin flip reveal">
-        <figure class="plugin-art cmd-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="m5 14 4 4"/><path d="m7 17-3 3"/><path d="m3 19 2 2"/></svg><code>/hg</code><span>Hunger Games</span></figure>
+        <figure class="plugin-art" data-full="images/plugin-hungergames.svg" data-title="TokioHungerGames"><img src="images/plugin-hungergames.svg" alt="Pixel Hunger Games arena with a glowing loot chest, a supply drop and red border walls" loading="lazy"></figure>
         <div class="plugin-body">
           <p class="plugin-tag">Minigame · v1.2.0 · <code>/hg</code></p>
           <h3>TokioHungerGames</h3>
@@ -811,7 +845,7 @@
         </div>
       </article>
       <article class="plugin reveal">
-        <figure class="plugin-art cmd-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><code>/thank</code><span>Kindness Points</span></figure>
+        <figure class="plugin-art" data-full="images/plugin-kindness.svg" data-title="TokioKindness"><img src="images/plugin-kindness.svg" alt="Pixel hearts floating over two players with a +1 above them" loading="lazy"></figure>
         <div class="plugin-body">
           <p class="plugin-tag">Community · v1.0.4 · <code>/thank</code></p>
           <h3>TokioKindness</h3>
@@ -821,7 +855,7 @@
         </div>
       </article>
       <article class="plugin flip reveal">
-        <figure class="plugin-art cmd-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg><code>/claimfly</code><span>Claim Fly Pouch</span></figure>
+        <figure class="plugin-art" data-full="images/plugin-claimpouch.svg" data-title="TokioClaimPouch"><img src="images/plugin-claimpouch.svg" alt="A winged pixel pouch glowing over a claim border" loading="lazy"></figure>
         <div class="plugin-body">
           <p class="plugin-tag">Perk · v1.0.3 · <code>/claimpouch</code></p>
           <h3>TokioClaimPouch</h3>
@@ -951,6 +985,7 @@
       <div class="reveal">
         <p class="eyebrow">About me</p>
         <h2 class="display" style="font-size:clamp(32px,4.5vw,44px);margin-top:8px">Hi, I'm Tokio</h2>
+        <a class="own" href="#tokyocore"><span class="own-rank">1</span><span class="own-av"><img class="p1" src="images/avatar-tokio-head.png" alt=""><img class="p2" src="images/avatar-tokio.jpg" alt="" loading="lazy"></span><span class="own-who"><b>Tokio <i>→</i></b><span>Server Owner <em>(Tokyo Core SMP)</em></span></span></a>
         <p>Welcome to TokioWorks, an independent creative brand I founded, specializing in 3D modeling, custom GUI design, icons, game assets and immersive digital experiences.</p>
         <p>As the founder and owner of Tokyo Core SMP, a thriving Minecraft community, I combine creative design, technical expertise and community management to deliver distinctive gaming experiences. Through TokioWorks, I aim to transform imaginative concepts into visually striking, functional and innovative digital creations.</p>
         <p class="eyebrow" style="margin-top:22px">Software I use</p>
@@ -1241,8 +1276,24 @@
   });
 
   // Scroll reveal + count-up stats
-  const io = new IntersectionObserver(entries => entries.forEach(e => {
-    if (!e.isIntersecting) return;
+  // Motion polish on by default; toggle button only shows on the local preview
+  let polishOn = true;
+  try { polishOn = localStorage.getItem('polish') !== 'off'; } catch (_) {}
+  document.documentElement.classList.toggle('polish', polishOn);
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    const mt = document.createElement('button');
+    mt.className = 'motion-toggle';
+    const label = () => { mt.innerHTML = 'New motion: <b>' + (polishOn ? 'ON' : 'OFF') + '</b>'; };
+    label();
+    mt.onclick = () => { polishOn = !polishOn; try { localStorage.setItem('polish', polishOn ? 'on' : 'off'); } catch (_) {} location.reload(); };
+    document.body.appendChild(mt);
+  }
+  const io = new IntersectionObserver(entries => entries.filter(e => e.isIntersecting).forEach((e, i) => {
+    if (polishOn) {
+      const t = e.target, d = Math.min(i, 8) * 30;
+      t.style.setProperty('--d', d + 'ms');
+      setTimeout(() => { t.classList.remove('reveal', 'in'); t.style.removeProperty('--d'); }, 600 + d);
+    }
     e.target.classList.add('in');
     const num = e.target.querySelector('[data-count]');
     if (num) {
